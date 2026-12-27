@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home · Spendee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-layout" id="appLayout">
+    <!-- Floating Spendee Sidebar Rail -->
+    <aside class="sidebar-rail" id="sidebarRail">
+      <div class="rail-header">
+        <button class="brand-btn" data-view="home" aria-label="Spendee Home">
+          <span class="spendee-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28">
+              <defs>
+                <linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff6b6b" />
+                  <stop offset="33%" stop-color="#f59f00" />
+                  <stop offset="66%" stop-color="#12c48b" />
+                  <stop offset="100%" stop-color="#4c6ef5" />
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="16" r="15" fill="url(#spGrad)" />
+              <circle cx="16" cy="16" r="9.5" fill="hsl(var(--foreground))" />
+              <text x="16" y="20.5" text-anchor="middle" fill="hsl(var(--card))" font-size="13" font-weight="700" font-family="Inter, sans-serif">$</text>
+            </svg>
+          </span>
+          <span class="brand-wordmark">$pendee</span>
+        </button>
+        <button class="icon-ghost-btn" id="collapseSidebarBtn" title="Hide menu" aria-label="Hide menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+
+      <!-- Primary Nav -->
+      <nav class="rail-nav" aria-label="Main navigation">
+        <button class="rail-item active" data-view="home">
+          <span class="rail-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          </span>
+          <span class="rail-label">Home</span>
+        </button>
+        <button class="rail-item" data-view="transactions">
+          <span class="rail-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          </span>
+          <span class="rail-label">Transactions</span>
+        </button>
+        <button class="rail-item" data-view="accounts">
+          <span class="rail-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1" fill="currentColor"/></svg>
+          </span>
+          <span class="rail-label">Accounts</span>
+        </button>
+        <button class="rail-item" data-view="budgets">
+          <span class="rail-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="11"/></svg>
+          </span>
+          <span class="rail-label">Budgets</span>
+        </button>
+        <button class="rail-item" data-view="scheduled">
+          <span class="rail-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </span>
+          <span class="rail-label">Scheduled</span>
+        </button>
+        <button class="rail-item" data-view="counterparties">
+          <span class="rail-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>
+          </span>
+          <span class="rail-label">Counterparties</span>
+          <span class="beta-pill">BETA</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Accounts Tree -->
+      <div class="rail-accounts">
+        <button class="rail-acc-header" id="railAccountsToggle">
+          <span class="rail-acc-left">
+            <svg class="chev open" id="railAccChev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Accounts</span>
+          </span>
+          <span class="rail-acc-total tabular-nums" id="railTotalWealth">HK$0</span>
+        </button>
+        <div class="rail-acc-list" id="railAccountList"></div>
+        <button class="rail-add-acc" id="railAddAccountBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add Account</span>
+        </button>
+      </div>
+
+      <!-- Pastel Iridescent Apple Pay Sync Card -->
+      <div class="rail-bottom">
+        <button class="apple-pay-promo" id="openApplePayModalBtn">
+          <div class="promo-top">
+            <span class="promo-title"> Apple Pay Sync</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div class="promo-heading">Automatic tap logging</div>
+          <div class="promo-sub">Apple Pay transactions come in on their own via iOS Shortcuts</div>
+        </button>
+
+        <div class="rail-utility-row">
+          <button class="rail-text-link" id="toggleThemeBtn">Dark mode</button>
+        </div>
+
+        <div class="rail-user-row">
+          <div class="rail-user-left">
+            <div class="user-avatar">IC</div>
+            <span class="user-display-name">Ian Chau</span>
+          </div>
+          <button class="icon-ghost-btn" id="hideAmountsBtn" title="Hide amounts" aria-label="Hide amounts">
+            <svg id="eyeIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeIconClosed" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <div class="main-canvas" id="mainCanvas">
+      <!-- Top Floating Header (Exact Spendee) -->
+      <header class="top-header" id="topHeader">
+        <div class="top-header-left">
+          <button class="icon-ghost-btn hidden" id="expandSidebarBtn" title="Show menu" aria-label="Show menu">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <h1 class="page-heading" id="pageHeading">Home</h1>
+        </div>
+
+        <div class="top-header-right">
+          <!-- Command Search Pill -->
+          <button class="cmd-search-pill" id="cmdSearchBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="cmd-placeholder">Search, type a command, or ask…</span>
+            <span class="kbd-group"><kbd>⌘</kbd><kbd>K</kbd></span>
+          </button>
+
+          <!-- Activity / Notification Bell -->
+          <button class="icon-pill-btn" id="activityBellBtn" title="Apple Pay Webhook & Activity">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+
+          <!-- Context Action Slot -->
+          <div id="contextHeaderSlot"></div>
+
+          <!-- Primary Green Pill: + Add Transaction [N] -->
+          <button class="btn-add-tx" id="openAddTxBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Transaction</span>
+            <kbd class="btn-kbd">N</kbd>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===================== VIEW: HOME (STRICT 2-COLUMN GRID) ===================== -->
+      <section class="page-view active wui-enter" id="view-home">
+        <!-- Collapsible Home Filters Bar (toggled by grid icon or shown cleanly) -->
+        <div class="home-filter-bar hidden" id="homeFilterBar">
+          <select id="homeCategoryFilter" class="pill-select" aria-label="Categories"></select>
+          <select id="homePeriodSelect" class="pill-select" aria-label="Period size"></select>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Row 1 Left: Total Wealth -->
+          <div class="sp-card home-card clickable-card" data-goto="accounts">
+            <div class="sp-card-top">
+              <div class="sp-card-title-row">
+                <span class="sp-card-title">Total Wealth</span>
+                <span class="sp-card-sub" id="homeWealthPeriod">Month</span>
+              </div>
+              <span class="sp-more-link">More ›</span>
+            </div>
+            <div class="sp-big-num tabular-nums" id="homeTotalWealth">HK$0</div>
+            <div class="home-chart-wrap" id="homeWealthChart"></div>
+          </div>
+
+          <!-- Row 1 Right: Cash Flow -->
+          <div class="sp-card home-card clickable-card" data-goto="transactions">
+            <div class="sp-card-top">
+              <div class="sp-card-title-row">
+                <span class="sp-card-title">Cash Flow</span>
+                <span class="sp-card-sub" id="homeCashFlowPeriod">Month</span>
+              </div>
+              <span class="sp-more-link">More ›</span>
+            </div>
+            <div class="sp-big-num tabular-nums" id="homeCashFlowNet">HK$0</div>
+            <div class="flow-badges">
+              <span class="flow-pill pos"><span class="dot-badge pos">+</span><span class="tabular-nums" id="homeInflow">HK$0</span></span>
+              <span class="flow-pill neg"><span class="dot-badge neg">−</span><span class="tabular-nums" id="homeOutflow">HK$0</span></span>
+            </div>
+            <div class="home-chart-wrap compact" id="homeCashFlowChart"></div>
+            <div class="chart-legend-bottom">
+              <span><i class="leg-dot pos"></i>Inflow</span>
+              <span><i class="leg-dot neg"></i>Outflow</span>
+            </div>
+          </div>
+
+          <!-- Row 2 Left: Expenses (Exact Spendee Donut Ring Card) -->
+          <div class="sp-card home-card">
+            <div class="sp-card-top">
+              <div class="sp-card-title-row">
+                <span class="sp-card-title">Expenses</span>
+                <span class="sp-card-sub">Month</span>
+              </div>
+              <button class="sp-more-link" data-goto="transactions">More ›</button>
+            </div>
+            <div class="sp-big-num tabular-nums" id="homeExpensesTotal">HK$0</div>
+            <div class="sp-caption" id="homeExpensesCaption">Apple Pay & manual spending</div>
+            <div class="expense-donut-layout" id="homeExpensesDonut"></div>
+          </div>
+
+          <!-- Row 2 Right: Income (Exact Spendee Smooth Area Card) -->
+          <div class="sp-card home-card">
+            <div class="sp-card-top">
+              <div class="sp-card-title-row">
+                <span class="sp-card-title">Income</span>
+                <span class="sp-card-sub">Month</span>
+              </div>
+              <button class="sp-more-link" data-goto="transactions">More ›</button>
+            </div>
+            <div class="sp-big-num tabular-nums" id="homeIncomeTotal">HK$0</div>
+            <div class="sp-caption" id="homeIncomeCaption">Salary, refunds & cashback</div>
+            <div class="home-chart-wrap" id="homeIncomeChart"></div>
+            <div class="sp-card-foot-caption" id="homeIncomeFoot"></div>
+          </div>
+
+          <!-- Row 3 Left: Merchants & accounts -->
+          <div class="sp-card home-card">
+            <div class="sp-card-top">
+              <div class="sp-card-title-row">
+                <span class="sp-card-title">Merchants & accounts</span>
+                <span class="apple-unlock-pill"> APPLE PAY</span>
+              </div>
+              <button class="sp-more-link" data-goto="counterparties">More ›</button>
+            </div>
+            <div class="merchant-list" id="homeMerchantsList"></div>
+          </div>
+
+          <!-- Row 3 Right: Scheduled Calendar -->
+          <div class="sp-card home-card">
+            <div class="sp-card-top">
+              <div class="sp-card-title-row">
+                <span class="sp-card-title">Scheduled</span>
+                <span class="sp-card-sub" id="homeSchedMonthLabel">December 2026</span>
+              </div>
+              <button class="sp-more-link" data-goto="scheduled">More ›</button>
+            </div>
+            <div class="sp-caption" id="homeSchedSubtitle">Recurring bills & subscriptions</div>
+            <div class="mini-calendar" id="homeCalendar"></div>
+          </div>
+
+          <!-- Row 4 Full-Width Span: Recent Transactions -->
+          <div class="sp-card col-span-2">
+            <div class="sp-card-top">
+              <span class="sp-card-title">Recent transactions</span>
+              <button class="sp-more-link" data-goto="transactions">Show all transactions</button>
+            </div>
+            <div id="homeRecentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW: TRANSACTIONS (EXACT SCREENSHOT 3) ===================== -->
+      <section class="page-view wui-enter" id="view-transactions">
+        <!-- Top 2-Box Split Row: Cash Flow (Left) + Income and Expenses Daily Chart (Right) -->
+        <div class="tx-top-grid mb-18">
+          <div class="sp-card tx-cashflow-card">
+            <div class="sp-card-title-row mb-6">
+              <span class="sp-card-title">Cash Flow</span>
+              <span class="sp-card-sub" id="txFlowPeriodLabel">This month</span>
+            </div>
+            <div class="sp-big-num xl tabular-nums" id="txCashFlowNet">HK$0</div>
+            <div class="flow-badges mt-10">
+              <span class="flow-pill pos"><span class="dot-badge pos">+</span><span class="tabular-nums" id="txPeriodInflow">HK$0</span></span>
+              <span class="flow-pill neg"><span class="dot-badge neg">−</span><span class="tabular-nums" id="txPeriodOutflow">HK$0</span></span>
+            </div>
+            <div class="sp-caption mt-8" id="txPeriodCount">0 transactions</div>
+          </div>
+
+          <div class="sp-card tx-chart-card">
+            <div class="sp-card-top">
+              <span class="sp-card-title">Income and expenses</span>
+              <div class="chart-legend-inline">
+                <span><i class="leg-dot pos"></i>Income</span>
+                <span><i class="leg-dot neg"></i>Expenses</span>
+              </div>
+            </div>
+            <div class="tx-daily-chart-wrap" id="txDailyChart"></div>
+          </div>
+        </div>
+
+        <!-- Exact Single-Row Filter Bar -->
+        <div class="tx-filter-bar mb-16">
+          <div class="tx-search-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="txSearchInput" placeholder="Search transactions..." />
+          </div>
+          <select id="txPeriodFilter" class="pill-select icon-cal" aria-label="Period"></select>
+          <select id="txAccountFilter" class="pill-select" aria-label="Accounts"></select>
+          <select id="txCategoryFilter" class="pill-select" aria-label="Categories"></select>
+          <button class="add-filter-text-btn" id="toggleExtraFiltersBtn">+ Add filter</button>
+          <select id="txSortSelect" class="pill-select ml-auto" aria-label="Sort">
+            <option value="newest">⇅ Newest</option>
+            <option value="oldest">⇅ Oldest</option>
+            <option value="highest">⇅ Highest amount</option>
+            <option value="lowest">⇅ Lowest amount</option>
+          </select>
+        </div>
+
+        <!-- Optional Extra Filter Chips (revealed by + Add filter) -->
+        <div class="tx-extra-chips hidden mb-14" id="txExtraChips">
+          <button class="chip-toggle" id="txApplePayOnlyChip"> Apple Pay only</button>
+          <button class="chip-toggle" id="txExpensesOnlyChip">Expenses only</button>
+          <button class="chip-toggle" id="txIncomeOnlyChip">Income only</button>
+        </div>
+
+        <!-- Exact Spendee Column Header Row -->
+        <div class="tx-col-headers">
+          <label class="circle-check-wrap" title="Select all">
+            <input type="checkbox" id="txSelectAllCheck" />
+            <span class="circle-check"></span>
+          </label>
+          <span>Category ⌄</span>
+          <span>Merchant</span>
+          <span>Description</span>
+          <span>Labels</span>
+          <span class="align-right">Amount</span>
+        </div>
+
+        <!-- Exact Floating White Pill Inline Quick-Add Row -->
+        <form class="inline-quick-add" id="inlineQuickAddForm">
+          <button type="submit" class="quick-add-plus" title="Add transaction (Enter)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <select id="inlineCategory" class="inline-cat-pill" aria-label="Select category"></select>
+          <input type="text" id="inlineMerchant" class="inline-merchant-input" placeholder="Merchant" />
+          <input type="text" id="inlineNote" class="inline-desc-input" placeholder="Describe your transaction" />
+          <select id="inlineAccount" class="inline-wallet-pill" aria-label="Wallet"></select>
+          <span class="inline-currency-pill" id="inlineCurrencyPill">HKD</span>
+          <input type="text" id="inlineAmount" class="inline-amount tabular-nums" placeholder="0" inputmode="decimal" />
+        </form>
+
+        <!-- Date-Grouped Floating Transaction Cards -->
+        <div id="txGroupedContainer" class="tx-grouped-container"></div>
+
+        <!-- Bottom History Link -->
+        <div class="history-footer">
+          <button class="history-link-btn" id="searchEntireHistoryBtn">Search entire history ›</button>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW: ACCOUNTS (2-BOX SPLIT + TABLE) ===================== -->
+      <section class="page-view wui-enter" id="view-accounts">
+        <div class="two-col-grid mb-20">
+          <div class="sp-card">
+            <div class="sp-card-sub-title" id="accWealthSubtitle">Total Wealth · Last 30 days</div>
+            <div class="sp-big-num tabular-nums mt-4" id="accTotalWealth">HK$0</div>
+            <div class="home-chart-wrap" id="accWealthChart"></div>
+            <div class="range-pills-center">
+              <div class="segmented-pills" id="accRangePills">
+                <button class="seg-pill" data-range="7D">7D</button>
+                <button class="seg-pill active" data-range="1M">1M</button>
+                <button class="seg-pill" data-range="1Y">1Y</button>
+                <button class="seg-pill" data-range="MAX">MAX</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-card">
+            <div class="sp-card-top">
+              <div>
+                <div class="sp-card-title">Apple Pay Cards & Spend Share</div>
+                <div class="sp-caption">Monthly outflow across connected wallets & cards</div>
+              </div>
+              <span class="apple-unlock-pill"> LIVE SYNC</span>
+            </div>
+            <div class="expense-donut-layout" id="accShareDonut"></div>
+          </div>
+        </div>
+
+        <div class="accounts-table-header">
+          <span class="col-name">Accounts</span>
+          <span class="col-type">Type</span>
+          <span class="col-change">Spent · 1M</span>
+          <span class="col-bal tabular-nums" id="accTableTotal">HK$0</span>
+          <span class="col-act"></span>
+        </div>
+        <div class="accounts-rows" id="accountsRows"></div>
+
+        <div class="sp-card connect-card mt-20">
+          <div class="connect-left">
+            <div class="connect-icon"></div>
+            <div>
+              <div class="connect-title">Connect Apple Pay via iOS Shortcuts</div>
+              <div class="connect-sub">Automatically log every tap on your iPhone & Apple Watch straight to your cards above</div>
+            </div>
+          </div>
+          <button class="connect-pill-btn" id="accSetupApplePayBtn">Setup Webhook</button>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW: BUDGETS (2-BOX HERO + CATEGORY TABLE) ===================== -->
+      <section class="page-view wui-enter" id="view-budgets">
+        <div class="sub-toolbar right-only">
+          <select id="budgetPeriodSelect" class="pill-select" aria-label="Budget period"></select>
+        </div>
+
+        <div class="two-col-grid mb-24">
+          <div class="sp-card budget-orb-card">
+            <div class="sp-card-title mb-12">Total budget</div>
+            <div class="budget-orb-wrap">
+              <div class="budget-orb" id="budgetOrb">
+                <svg class="orb-ring" viewBox="0 0 220 220">
+                  <circle class="orb-track" cx="110" cy="110" r="100" />
+                  <circle class="orb-progress" id="orbProgressCircle" cx="110" cy="110" r="100" />
+                </svg>
+                <div class="orb-inner">
+                  <span class="orb-label">Spent</span>
+                  <span class="orb-value tabular-nums" id="budgetOrbSpent">HK$0</span>
+                  <button class="orb-link" id="setTotalBudgetBtn">Set budget</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-card budget-pace-card">
+            <div class="sp-card-top">
+              <span class="sp-card-title">Budget progress</span>
+              <span class="sp-card-sub" id="budgetRemainPill"></span>
+            </div>
+            <div class="budget-pace-summary" id="budgetPaceSummary"></div>
+            <div class="budget-timeline-chart" id="budgetTimelineChart"></div>
+          </div>
+        </div>
+
+        <div class="sp-section-title">Category budgets</div>
+        <div class="sp-card no-pad">
+          <div class="cat-budget-head">
+            <span>Category</span>
+            <span>Spent</span>
+            <span>Spent/day</span>
+            <span class="align-right">Budget</span>
+          </div>
+          <div id="categoryBudgetsRows"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW: SCHEDULED (2-COLUMN) ===================== -->
+      <section class="page-view wui-enter" id="view-scheduled">
+        <div class="two-col-grid">
+          <div class="sp-card">
+            <div class="sp-card-top">
+              <span class="sp-card-title">Recurring Calendar</span>
+              <span class="sp-card-sub" id="schedPageMonthLabel">December 2026</span>
+            </div>
+            <div class="mini-calendar large" id="scheduledPageCalendar"></div>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card-top">
+              <span class="sp-card-title">Upcoming & Active Schedules</span>
+              <button class="sp-more-link" id="schedAddRecurringBtn">+ Add recurring</button>
+            </div>
+            <div id="scheduledList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW: COUNTERPARTIES (2-COLUMN) ===================== -->
+      <section class="page-view wui-enter" id="view-counterparties">
+        <div class="two-col-grid">
+          <div class="sp-card">
+            <div class="sp-card-top">
+              <div>
+                <div class="sp-card-title">Top Merchants by Spend</div>
+                <div class="sp-caption">Automatically grouped from Apple Pay & card transactions</div>
+              </div>
+              <span class="apple-unlock-pill"> AUTO-GROUPED</span>
+            </div>
+            <div id="counterpartiesList" class="cp-table"></div>
+          </div>
+
+          <div class="sp-card">
+            <div class="sp-card-top">
+              <div>
+                <div class="sp-card-title">Merchant Spend Share</div>
+                <div class="sp-caption">Where your monthly spending concentrates</div>
+              </div>
+            </div>
+            <div class="expense-donut-layout" id="counterpartiesDonut"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Bulk Action Bar (Seamless multi-select on Transactions) -->
+  <div class="bulk-bar hidden" id="bulkActionBar">
+    <span id="bulkCountLabel">0 selected</span>
+    <div class="bulk-actions">
+      <button class="pill-btn-secondary compact" id="bulkClearBtn">Clear</button>
+      <button class="bulk-del-btn" id="bulkDeleteBtn">Delete selected</button>
+    </div>
+  </div>
+
+  <!-- Interactive Chart Tooltip -->
+  <div class="chart-tooltip hidden" id="chartTooltip"></div>
+
+  <!-- ===================== FLOATING RIGHT DRAWER: ADD / EDIT TRANSACTION ===================== -->
+  <div class="drawer-scrim hidden" id="txDrawerScrim">
+    <aside class="tx-drawer animate-slide-in-right" id="txDrawer" role="dialog" aria-label="Add Transaction">
+      <div class="drawer-top">
+        <h2 id="drawerTitle">Add Transaction</h2>
+        <button class="icon-ghost-btn" id="closeDrawerBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="type-segment" id="drawerTypeSegment">
+        <button type="button" class="type-tab" data-type="income">Income</button>
+        <button type="button" class="type-tab active" data-type="expense">Expenses</button>
+        <button type="button" class="type-tab" data-type="transfer">Transfer</button>
+      </div>
+
+      <form id="drawerTxForm" class="drawer-form">
+        <div class="drawer-card">
+          <div class="drawer-amount-row">
+            <input type="text" id="drawerAmount" name="amount" class="drawer-amount-input tabular-nums" placeholder="0" inputmode="decimal" autocomplete="off" required />
+            <select id="drawerCurrency" name="currency" class="drawer-inline-select">
+              <option value="HKD">HKD</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="JPY">JPY</option>
+            </select>
+          </div>
+
+          <div class="drawer-field-row">
+            <label for="drawerCategory">Category</label>
+            <select id="drawerCategory" name="category" class="drawer-row-select"></select>
+          </div>
+          <div class="drawer-field-row">
+            <label for="drawerWallet">Wallet</label>
+            <select id="drawerWallet" name="card" class="drawer-row-select"></select>
+          </div>
+          <div class="drawer-field-row">
+            <label for="drawerDate">Date</label>
+            <input type="date" id="drawerDate" name="date" class="drawer-date-input" />
+          </div>
+          <div class="drawer-field-row">
+            <label for="drawerRepeat">Repeat</label>
+            <select id="drawerRepeat" name="repeat" class="drawer-row-select">
+              <option value="none">No recurrence</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="drawer-card mt-12">
+          <input type="text" id="drawerMerchant" name="merchant" class="drawer-merchant-input" placeholder="Merchant (e.g. Starbucks, MTR, IKEA)" />
+          <textarea id="drawerNote" name="note" class="drawer-note-input" rows="2" placeholder="Describe your transaction"></textarea>
+          <div class="drawer-labels" id="drawerLabelsWrap"></div>
+        </div>
+
+        <div class="drawer-footer">
+          <label class="ios-switch-wrap" id="keepOpenWrap">
+            <input type="checkbox" id="keepOpenToggle" />
+            <span class="ios-switch"></span>
+            <span>Keep open</span>
+          </label>
+          <button type="button" class="drawer-delete-btn hidden" id="drawerDeleteBtn">Delete</button>
+          <button type="submit" class="drawer-submit-btn" id="drawerSubmitBtn">Add</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- ===================== COMMAND PALETTE (⌘K) ===================== -->
+  <div class="modal-scrim hidden" id="cmdModalScrim">
+    <div class="cmd-palette wui-enter">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmdInput" placeholder="Search transactions, jump to page, or type a command..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLE PAY SETUP & WEBHOOK TESTER MODAL ===================== -->
+  <div class="modal-scrim hidden" id="applePayModalScrim">
+    <div class="sp-modal wui-enter">
+      <div class="drawer-top">
+        <h2> Apple Pay iOS Shortcuts Sync</h2>
+        <button class="icon-ghost-btn" data-close="applePayModalScrim">✕</button>
+      </div>
+      <p class="sp-caption mb-12">
+        Create an iOS <strong>Shortcuts → Automation → Transaction</strong> trigger set to <strong>Run Immediately</strong>, and add <strong>Get Contents of URL</strong>:
+      </p>
+      <div class="webhook-card">
+        <div class="wh-row"><span>Endpoint</span><code id="whUrlCode">http://localhost:3000/api/transactions</code></div>
+        <div class="wh-row"><span>Method</span><code>POST</code></div>
+        <div class="wh-row"><span>Header</span><code>x-api-key: <span id="whKeyCode">dev-apple-pay-key</span></code></div>
+      </div>
+      <pre class="wh-pre">{
+  "merchant": "[Shortcut Input: Merchant]",
+  "amount": "[Shortcut Input: Amount]",
+  "card": "[Shortcut Input: Card]",
+  "name": "[Shortcut Input: Name]"
+}</pre>
+      <div class="modal-footer-row mt-12">
+        <button type="button" class="pill-btn-secondary" id="copyWebhookBtn">Copy cURL</button>
+        <button type="button" class="btn-add-tx" data-close="applePayModalScrim">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ADD ACCOUNT MODAL ===================== -->
+  <div class="modal-scrim hidden" id="accountModalScrim">
+    <div class="sp-modal small wui-enter">
+      <div class="drawer-top">
+        <h2>Add Account</h2>
+        <button class="icon-ghost-btn" data-close="accountModalScrim">✕</button>
+      </div>
+      <form id="accountForm" class="stack-form">
+        <label class="field-lbl">Account / Card Name
+          <input class="sp-input" name="name" required placeholder="e.g. Amex •••• 9012" />
+        </label>
+        <label class="field-lbl">Type
+          <select class="sp-input" name="type">
+            <option value="Apple Pay Card">Apple Pay Card</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Bank Account">Bank Account</option>
+          </select>
+        </label>
+        <label class="field-lbl">Starting Balance (HKD)
+          <input class="sp-input tabular-nums" name="initial_balance" type="number" step="0.01" value="0" />
+        </label>
+        <div class="modal-footer-row mt-12">
+          <button type="button" class="pill-btn-secondary" data-close="accountModalScrim">Cancel</button>
+          <button type="submit" class="btn-add-tx">Add Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== SET BUDGET MODAL ===================== -->
+  <div class="modal-scrim hidden" id="budgetModalScrim">
+    <div class="sp-modal small wui-enter">
+      <div class="drawer-top">
+        <h2 id="budgetModalTitle">Set Monthly Budget</h2>
+        <button class="icon-ghost-btn" data-close="budgetModalScrim">✕</button>
+      </div>
+      <form id="budgetForm" class="stack-form">
+        <label class="field-lbl">Category
+          <select class="sp-input" id="budgetCatSelect" name="category"></select>
+        </label>
+        <label class="field-lbl">Monthly Limit (HKD)
+          <input class="sp-input tabular-nums" id="budgetLimitInput" name="limit" type="number" step="10" min="1" required placeholder="e.g. 12000" />
+        </label>
+        <div class="modal-footer-row mt-12">
+          <button type="button" class="pill-btn-secondary" data-close="budgetModalScrim">Cancel</button>
+          <button type="submit" class="btn-add-tx">Save Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== CSV IMPORT MODAL ===================== -->
+  <div class="modal-scrim hidden" id="importModalScrim">
+    <div class="sp-modal wui-enter">
+      <div class="drawer-top">
+        <h2>Import CSV Transactions</h2>
+        <button class="icon-ghost-btn" data-close="importModalScrim">✕</button>
+      </div>
+      <p class="sp-caption mb-12">Paste CSV rows (<code>date,merchant,amount,card,category</code>) or upload a bank/Apple Card statement CSV.</p>
+      <input type="file" id="csvFileInput" accept=".csv,text/csv" class="sp-input mb-10" />
+      <textarea id="csvTextarea" class="sp-input" rows="5" placeholder="2026-12-18,Pacific Coffee,46.00,Visa •••• 1234,Food & Drink&#10;2026-12-19,Netflix,93.00,Mastercard •••• 5678,Subscriptions"></textarea>
+      <div class="modal-footer-row mt-12">
+        <button type="button" class="pill-btn-secondary" data-close="importModalScrim">Cancel</button>
+        <button type="button" class="btn-add-tx" id="runImportBtn">Import Transactions</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-toast hidden" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
